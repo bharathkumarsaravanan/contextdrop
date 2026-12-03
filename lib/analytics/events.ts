@@ -34,5 +34,11 @@ export const analytics = {
     apiKeyDeleted: () => {
         posthog.capture("apikey.deleted")
     },
+    pricingViewed: (location: "landing_plans" | "dashboard_config") => {
+        posthog.capture("pricing.viewed", { location });
+    },
+    reset: () => {
+        posthog.reset();
+    },
 
 }

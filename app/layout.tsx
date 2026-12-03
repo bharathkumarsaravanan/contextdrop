@@ -3,18 +3,30 @@ import { Inter } from 'next/font/google';
 import { Toaster } from 'sonner';
 import type { Metadata } from 'next';
 import PostHogProvider from '@/components/analytics/posthog-provider';
+import { createClient } from '@/lib/supabase/server';
 
 const inter = Inter({ subsets: ['latin'] });
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
+  let userId: string | null = null;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    userId = user?.id ?? null;
+  } catch {
+    userId = null;
+  }
+
   return (
     <html
       lang='en'
       suppressHydrationWarning>
       <body className={inter.className}>
-        <PostHogProvider>{children}</PostHogProvider>
+        <PostHogProvider userId={userId}>{children}</PostHogProvider>
         <Toaster richColors />
       </body>
     </html>

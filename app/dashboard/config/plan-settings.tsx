@@ -15,6 +15,7 @@ import {
 import { canManageSubscription, PLAN_LIMITS, type PaddleEnvironment, type PlanName } from "@/lib/billing/plans";
 import { createPaddleCheckout, createPaddlePortalLink } from "./billing-actions";
 import { toast } from "sonner";
+import { PricingViewTracker } from "@/components/analytics/pricing-view-tracker";
 
 type PaddleClient = {
   Environment: {
@@ -131,6 +132,7 @@ export function PlanSettings({
 
   return (
     <div className="space-y-6">
+      <PricingViewTracker location="dashboard_config" />
       {paddleClientToken ? (
         <Script
           src="https://cdn.paddle.com/paddle/v2/paddle.js"

@@ -14,6 +14,7 @@ import { LoginBtn } from "@/components/auth/login-btn";
 import Link from "next/link";
 import { Header } from "@/components/marketing/header";
 import { Footer } from "@/components/marketing/footer";
+import { PricingViewTracker } from "@/components/analytics/pricing-view-tracker";
 
 // NOTE: if your root layout.tsx also defines a description / OG tags that
 // mention ChatGPT or Gemini, update those too so everything says Cursor & Claude.
@@ -553,6 +554,7 @@ export default function Home() {
 
       {/* ───────────── PRICING ───────────── */}
       <section id="pricing" className="container mx-auto px-6 py-24">
+        <PricingViewTracker location="landing_plans" targetId="pricing" />
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 text-sm font-medium uppercase tracking-wider text-primary">

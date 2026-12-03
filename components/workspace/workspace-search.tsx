@@ -55,7 +55,7 @@ export function WorkspaceSearch({ workspaces }: Props) {
           </p>
         </div>
         ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-tour="workspace-list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredWorkspaces.map(workspace => (
                     <WorkspaceCard 
                       key={workspace.id}

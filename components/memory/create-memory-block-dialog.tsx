@@ -46,7 +46,10 @@ export function CreateMemoryBlockDialog({ workspaceId }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="h-11 rounded-xl border border-zinc-800/80 bg-zinc-900 px-5 text-white hover:bg-zinc-800/80">
+        <Button
+          data-tour="add-memory"
+          className="h-11 rounded-xl border border-zinc-800/80 bg-zinc-900 px-5 text-white hover:bg-zinc-800/80"
+        >
           <Plus className="mr-2 h-4 w-4" />
           Add Memory
         </Button>

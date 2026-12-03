@@ -5,6 +5,7 @@ import {
   FileText,
   Link2,
   Check,
+  Play,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -55,7 +56,10 @@ export default function Home() {
               <Button size="lg">Start Free</Button>
             </LoginBtn>
             <Button size="lg" variant="outline" asChild>
-              <Link href="/demo">View Demo</Link>
+              <Link href="/demo">
+                <Play className="mr-2 h-4 w-4" />
+                Watch Product Demo
+              </Link>
             </Button>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

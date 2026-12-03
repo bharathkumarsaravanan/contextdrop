@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Workspace } from "@/types/workspace";
 import { usePathname } from "next/navigation";
 import { Settings, LayoutGrid } from "lucide-react";
+import { TourTriggerButton } from "@/components/tour/tour-trigger-button";
 
 type Props = { workspaces: Workspace[], recentlyUsedWorkspaces: Workspace[] };
 
@@ -54,7 +55,8 @@ export function DashboardSidebar({ workspaces, recentlyUsedWorkspaces }: Props) 
             </div>
           </div>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="space-y-1 border-t border-zinc-800 pt-4">
+          <TourTriggerButton />
           <Link
             href="/dashboard/config"
             className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition ${

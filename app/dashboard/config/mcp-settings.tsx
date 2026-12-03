@@ -51,7 +51,7 @@ export async function McpSettings({
               ContextDrop context.
             </p>
 
-            <div className='pt-2'>
+            <div data-tour='mcp-workspace-selector' className='pt-2'>
               <McpWorkspaceSelector
                 workspaces={workspaces}
                 activeWorkspaceId={activeWorkspaceId}
@@ -87,7 +87,7 @@ export async function McpSettings({
           <div className='mt-6 space-y-2'>
             <p className='text-sm font-medium'>MCP Server URL</p>
 
-            <div className='flex gap-2'>
+            <div data-tour='mcp-server-url' className='flex gap-2'>
               <Input
                 value='https://mcp.usecontextdrop.com/mcp'
                 readOnly

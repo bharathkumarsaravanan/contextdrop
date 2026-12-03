@@ -23,7 +23,17 @@ export const metadata = {
   title: "AI Settings",
 };
 
-export default async function ConfigPage() {
+type Props = {
+  searchParams?: Promise<{ tab?: string }>;
+};
+
+export default async function ConfigPage({ searchParams }: Props) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const requestedTab = resolvedSearchParams?.tab;
+  const initialTab =
+    requestedTab === "mcp" || requestedTab === "subscription"
+      ? requestedTab
+      : "ai";
 
   const supabase = await createClient();
   const {
@@ -108,7 +118,7 @@ export default async function ConfigPage() {
           </p>
         </div>
 
-        <Tabs defaultValue="ai" className="flex w-full flex-col gap-2">
+        <Tabs key={initialTab} defaultValue={initialTab} className="flex w-full flex-col gap-2">
           <TabsList className="h-10 w-fit bg-muted/50 p-1">
             <TabsTrigger value="ai" className="px-4">
               AI Configuration

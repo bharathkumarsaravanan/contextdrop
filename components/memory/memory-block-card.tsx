@@ -7,6 +7,7 @@ type Props = {
   selected: boolean;
   onSelect: (blockId: string, checked: boolean) => void;
   selectable?: boolean;
+  readOnly?: boolean;
 };
 
 export function MemoryBlockCard({
@@ -14,6 +15,7 @@ export function MemoryBlockCard({
   selected,
   onSelect,
   selectable,
+  readOnly = false,
 }: Props) {
   return (
     <div
@@ -55,7 +57,7 @@ export function MemoryBlockCard({
           </p>
         </div>
 
-        <MemoryActions memoryData={block} />
+        {!readOnly && <MemoryActions memoryData={block} />}
       </div>
     </div>
   );

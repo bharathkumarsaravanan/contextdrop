@@ -3,6 +3,7 @@ import { DashboardShell } from "@/components/layouts/dashboard-shell";
 import { createClient } from "@/lib/supabase/server";
 import { getMemoryBlocks } from "@/lib/memory-blocks";
 import { CreateContextBuilder } from "./create-context-builder";
+import { DemoWorkspaceBanner } from "@/components/onboarding/demo-workspace-banner";
 
 type Props = {
   params: Promise<{ workspaceId: string }>;
@@ -48,6 +49,7 @@ export default async function CreateContextPage({
 
   return (
     <DashboardShell>
+        {workspace.is_demo ? <div className="space-y-6"><DemoWorkspaceBanner /><p className="rounded-xl border border-zinc-800 p-6 text-sm text-zinc-400">Context creation is unavailable in the read-only demo workspace. Switch to a personal workspace to create a context.</p></div> :
         <CreateContextBuilder 
           key={q ?? ""}
           workspace={workspace}
@@ -58,6 +60,7 @@ export default async function CreateContextPage({
           totalMemories={memoryResult.total}
           initialRemainingOptimizations={remainingOptimizations}
         />
+        }
     </DashboardShell>
   );
 }

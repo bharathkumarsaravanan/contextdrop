@@ -17,7 +17,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { createDemoWorkspace, createDemoMemories } from "@/lib/demo-seed";
+import { getOrCreateDemoWorkspace } from "@/app/dashboard/actions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -50,14 +50,10 @@ export function DemoOnboardingDialog({ children }: Props) {
       memories: null,
     });
 
-    const {
-      success: workspaceSuccess,
-      data,
-      error: workspaceError,
-    } = await createDemoWorkspace();
+    const result = await getOrCreateDemoWorkspace();
 
-    if (!workspaceSuccess) {
-      toast.error(workspaceError);
+    if (!result.success) {
+      toast.error(result.error);
 
       setProcess({
         workspace: null,
@@ -67,31 +63,7 @@ export function DemoOnboardingDialog({ children }: Props) {
       return;
     }
 
-    setProcess({
-      workspace: "done",
-      memories: "loading",
-    });
-
-    const {
-      success: memoriesSuccess,
-      error: memoriesError,
-    } = await createDemoMemories(data);
-
-    if (!memoriesSuccess) {
-      toast.error(memoriesError);
-
-      setProcess((prev) => ({
-        ...prev,
-        memories: null,
-      }));
-
-      return;
-    }
-
-    setProcess((prev) => ({
-      ...prev,
-      memories: "done",
-    }));
+    setProcess({ workspace: "done", memories: "done" });
 
     router.refresh();
   }

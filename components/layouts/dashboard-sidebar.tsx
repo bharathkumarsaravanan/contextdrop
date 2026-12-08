@@ -49,7 +49,8 @@ export function DashboardSidebar({ workspaces, recentlyUsedWorkspaces }: Props) 
               }
               `}
                 >
-                  {workspace.name}
+                  <span className="block truncate">{workspace.name}</span>
+                  {workspace.is_demo && <span className="mt-1 block text-xs text-zinc-500">Demo · Read only</span>}
                 </Link>
               ))}
             </div>

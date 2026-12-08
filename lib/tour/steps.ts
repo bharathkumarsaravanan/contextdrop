@@ -16,7 +16,7 @@ export const PRODUCT_TOUR_STEPS: readonly ProductTourStep[] = [
     description:
       "A workspace holds all persistent knowledge for one project—its architecture, decisions, and conventions.",
     helperText:
-      "Click Next and we'll spin up a temporary tour workspace for you (automatically deleted when the tour ends).",
+      "Click Next to open your permanent demo workspace with sample project information.",
     routeType: "dashboard",
     targetSelectors: [
       '[data-tour="create-workspace"]',
@@ -29,7 +29,7 @@ export const PRODUCT_TOUR_STEPS: readonly ProductTourStep[] = [
     description:
       "Save project architecture, product requirements, technical decisions, and coding conventions as reusable memories.",
     helperText:
-      "Click Next to add a sample project memory inside this tour workspace.",
+      "Your demo workspace already includes sample memories to explore.",
     routeType: "workspace",
     targetSelectors: ['[data-tour="add-memory"]'],
   },
@@ -52,7 +52,7 @@ export const PRODUCT_TOUR_STEPS: readonly ProductTourStep[] = [
     description:
       "We've selected your tour workspace as the Active MCP Workspace. Copy the MCP Server URL so your AI tools know which project memory to read.",
     helperText:
-      "When you finish or skip the tour, the temporary tour workspace is cleaned up automatically.",
+      "Your demo workspace remains available after you finish or skip the tour.",
     routeType: "mcp-config",
     targetSelectors: [
       '[data-tour="mcp-workspace-selector"]',

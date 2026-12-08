@@ -12,9 +12,9 @@ import { GeneratedContext } from '@/types/generated-context';
 import { ViewContextDialog } from './view-context-dialog';
 import { ShareContextDialog } from './share-dialog';
 
-type Props = { context: GeneratedContext };
+type Props = { context: GeneratedContext; readOnly?: boolean };
 
-export function ContextActions({ context }: Props) {
+export function ContextActions({ context, readOnly = false }: Props) {
 
   return (
     <div>
@@ -36,20 +36,20 @@ export function ContextActions({ context }: Props) {
               View
             </DropdownMenuItem>
           </ViewContextDialog>
-          <ShareContextDialog context={context}>
+          {!readOnly && <ShareContextDialog context={context}>
             <DropdownMenuItem className='hover:bg-zinc-900 w-full' onSelect={(e) => e.preventDefault()}>
               <Share2 className='h-4 w-4 mr-2' />
               Share
             </DropdownMenuItem>
-          </ShareContextDialog>
-          <DeleteContextDialog
+          </ShareContextDialog>}
+          {!readOnly && <DeleteContextDialog
             workspaceId={context.workspace_id}
             contextId={context.id}>
             <DropdownMenuItem className='text-red-500 focus:text-red-500 hover:bg-zinc-900 w-full' onSelect={(e) => e.preventDefault()}>
               <Trash2 className='h-4 w-4 mr-2' />
               Delete
             </DropdownMenuItem>
-          </DeleteContextDialog>
+          </DeleteContextDialog>}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

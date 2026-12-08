@@ -44,7 +44,7 @@ export default async function WorkspacePage({ params, searchParams }: Props) {
                 {workspace.name}
               </h1>
 
-              {workspace.is_demo && <Badge variant="secondary">Demo</Badge>}
+              {workspace.is_demo && <Badge variant="secondary">Demo · Read only</Badge>}
             </div>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">
@@ -56,7 +56,7 @@ export default async function WorkspacePage({ params, searchParams }: Props) {
             </div>
           </div>
 
-          {memoryBlocks.data.length !== 0 && !hasSearch && (
+          {!workspace.is_demo && memoryBlocks.data.length !== 0 && !hasSearch && (
             <div className="shrink-0">
               <CreateMemoryBlockDialog workspaceId={workspaceId} />
             </div>
@@ -64,7 +64,7 @@ export default async function WorkspacePage({ params, searchParams }: Props) {
         </div>
         {workspace.is_demo && <DemoWorkspaceBanner />}
         {memoryBlocks.data.length === 0 && !hasSearch ? (
-          <MemoryEmptyState workspaceId={workspaceId} />
+          <MemoryEmptyState workspaceId={workspaceId} readOnly={workspace.is_demo === true} />
         ) : (
           <MemoryBlockList
             key={`${q ?? ""}-${memoryBlocks.data
@@ -75,6 +75,7 @@ export default async function WorkspacePage({ params, searchParams }: Props) {
             searchQuery={q}
             hasMore={memoryBlocks.hasMore}
             totalMemories={memoryBlocks.total}
+            readOnly={workspace.is_demo === true}
           />
         )}
       </div>

@@ -4,10 +4,12 @@ import { GeneratedContextCard } from "./generated-context-card";
 
 type Props = {
     contexts: GeneratedContext[];
+    readOnly?: boolean;
 }
 
 export function GeneratedContextList({
-    contexts
+    contexts,
+    readOnly = false,
 }: Props) {
 
     return (
@@ -17,6 +19,7 @@ export function GeneratedContextList({
                     <GeneratedContextCard 
                       key={context.id}
                       context={context}
+                      readOnly={readOnly}
                     />
                 ))}
             </div>

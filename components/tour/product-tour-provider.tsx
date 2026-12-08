@@ -10,9 +10,9 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { createWorkspace, deleteWorkspace } from "@/app/dashboard/actions";
-import { createMemoryBlock } from "@/app/dashboard/workspaces/[workspaceId]/actions";
+import { getOrCreateDemoWorkspace } from "@/app/dashboard/actions";
 import { setActiveMcpWorkspace } from "@/app/dashboard/config/actions";
+import { toast } from "sonner";
 import {
   completeTour,
   dismissTour,
@@ -134,36 +134,6 @@ export function ProductTourProvider({
     [effectiveWorkspaceId, pathname, router],
   );
 
-  const cleanupTourSandbox = useCallback(
-    async (
-      tourWorkspaceId: string | null | undefined,
-      previousActiveMcpWorkspaceId: string | null | undefined,
-    ) => {
-      if (!tourWorkspaceId) {
-        return;
-      }
-
-      try {
-        if (
-          previousActiveMcpWorkspaceId &&
-          previousActiveMcpWorkspaceId !== tourWorkspaceId
-        ) {
-          await setActiveMcpWorkspace(previousActiveMcpWorkspaceId);
-        }
-        await deleteWorkspace(tourWorkspaceId);
-      } catch (error) {
-        console.error("Failed to clean up tour workspace:", error);
-      } finally {
-        if (pathname.includes(tourWorkspaceId)) {
-          router.push("/dashboard");
-        } else {
-          router.refresh();
-        }
-      }
-    },
-    [pathname, router],
-  );
-
   const start = useCallback(() => {
     const nextState = startTour(state, PRODUCT_TOUR_TOTAL_STEPS);
     updateAndPersist(nextState, true);
@@ -175,11 +145,8 @@ export function ProductTourProvider({
     }
 
     if (state.stepIndex >= PRODUCT_TOUR_TOTAL_STEPS - 1) {
-      const tourWorkspaceId = state.tourWorkspaceId;
-      const previousActiveMcpWorkspaceId = state.previousActiveMcpWorkspaceId;
       const completed = completeTour(state, PRODUCT_TOUR_TOTAL_STEPS);
       updateAndPersist(completed, false);
-      void cleanupTourSandbox(tourWorkspaceId, previousActiveMcpWorkspaceId);
       return;
     }
 
@@ -189,53 +156,20 @@ export function ProductTourProvider({
         let workingState = state;
         let workspaceOverride: string | null | undefined;
 
-        // Step 0 -> Step 1: simulate creating a temporary tour workspace
-        if (state.stepIndex === 0 && !state.tourWorkspaceId) {
-          const workspaceForm = new FormData();
-          workspaceForm.set("name", "Atlas Project (Tour)");
-          workspaceForm.set(
-            "description",
-            "Temporary workspace created for the ContextDrop product tour.",
-          );
-          const created = await createWorkspace(workspaceForm, true);
-          if (created?.success && created.data?.id) {
-            workspaceOverride = created.data.id;
-            workingState = {
-              ...workingState,
-              tourWorkspaceId: created.data.id,
-              tourMemorySeeded: false,
-              previousActiveMcpWorkspaceId: defaultActiveMcpWorkspaceId,
-            };
-            router.refresh();
+        // The RPC returns the existing permanent demo or creates it once.
+        if (state.stepIndex <= 2) {
+          const result = await getOrCreateDemoWorkspace();
+          if (!result.success) {
+            toast.error(result.error);
+            return;
           }
-        }
 
-        // Step 1 -> Step 2: simulate adding a sample memory inside the tour workspace
-        if (
-          state.stepIndex === 1 &&
-          workingState.tourWorkspaceId &&
-          !workingState.tourMemorySeeded
-        ) {
-          const memoryForm = new FormData();
-          memoryForm.set("title", "Tech Stack & Architecture");
-          memoryForm.set(
-            "content",
-            "Next.js App Router, Tailwind CSS, and Supabase with Cloudflare Workers deployment.",
-          );
-          memoryForm.set("category", "Technical");
-          memoryForm.set("memory_type", "Decision");
-
-          const memoryResult = await createMemoryBlock(
-            workingState.tourWorkspaceId,
-            memoryForm,
-          );
-          if (memoryResult?.success) {
-            workingState = {
-              ...workingState,
-              tourMemorySeeded: true,
-            };
-            router.refresh();
-          }
+          workspaceOverride = result.data.id;
+          workingState = {
+            ...workingState,
+            tourWorkspaceId: result.data.id,
+          };
+          router.refresh();
         }
 
         // Step 2 -> Step 3: select the tour workspace as Active MCP Workspace
@@ -251,8 +185,6 @@ export function ProductTourProvider({
       }
     })();
   }, [
-    cleanupTourSandbox,
-    defaultActiveMcpWorkspaceId,
     isTransitioning,
     router,
     state,
@@ -268,20 +200,14 @@ export function ProductTourProvider({
   }, [isTransitioning, state, updateAndPersist]);
 
   const dismiss = useCallback(() => {
-    const tourWorkspaceId = state.tourWorkspaceId;
-    const previousActiveMcpWorkspaceId = state.previousActiveMcpWorkspaceId;
     const dismissed = dismissTour(state, PRODUCT_TOUR_TOTAL_STEPS);
     updateAndPersist(dismissed, false);
-    void cleanupTourSandbox(tourWorkspaceId, previousActiveMcpWorkspaceId);
-  }, [cleanupTourSandbox, state, updateAndPersist]);
+  }, [state, updateAndPersist]);
 
   const complete = useCallback(() => {
-    const tourWorkspaceId = state.tourWorkspaceId;
-    const previousActiveMcpWorkspaceId = state.previousActiveMcpWorkspaceId;
     const completed = completeTour(state, PRODUCT_TOUR_TOTAL_STEPS);
     updateAndPersist(completed, false);
-    void cleanupTourSandbox(tourWorkspaceId, previousActiveMcpWorkspaceId);
-  }, [cleanupTourSandbox, state, updateAndPersist]);
+  }, [state, updateAndPersist]);
 
   const resume = useCallback(() => {
     const resumed = resumeTour(state, PRODUCT_TOUR_TOTAL_STEPS);

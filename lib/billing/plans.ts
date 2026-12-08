@@ -1,16 +1,16 @@
 export const PLAN_LIMITS = {
   free: {
     name: "Free",
-    workspaces: 3,
-    aiClients: 3,
-    memoryBlocks: 250,
+    workspaces: 1,
+    aiClients: 2,
+    memoryBlocks: 50,
     optimizations: 10,
   },
   pro: {
     name: "ContextDrop Pro",
-    workspaces: 25,
-    aiClients: 10,
-    memoryBlocks: 2000,
+    workspaces: 5,
+    aiClients: 5,
+    memoryBlocks: 500,
     optimizations: 100,
   },
 } as const;

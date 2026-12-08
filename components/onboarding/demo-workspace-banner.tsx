@@ -9,7 +9,7 @@ export function DemoWorkspaceBanner() {
         <div className="space-y-2">
           <Badge variant="ghost" className="gap-1.5">
             <Sparkles className="h-3 w-3" />
-            Demo Workspace
+            Demo · Read only
           </Badge>
 
           <div className="mt-3">
@@ -18,9 +18,9 @@ export function DemoWorkspaceBanner() {
             </h3>
 
             <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-              This workspace contains example project memories so you can see
-              how ContextDrop organizes persistent knowledge for your AI
-              workflow.
+              This permanent sample workspace is read-only. Browse its example
+              project memories and contexts; switch to a personal workspace to
+              create or change your own data.
             </p>
           </div>
         </div>

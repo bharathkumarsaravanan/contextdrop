@@ -1,37 +1,25 @@
 "use server";
-import { createClient } from "@/lib/supabase/server";
+import { authorizeGeneratedContextMutation } from "@/lib/workspace-authorization";
 
 export async function handleShareContext(contextId: string) {
-    const supabase = await createClient();
-
-    // Fetch the context data
-    const { data: contextData, error: fetchError } = await supabase
-        .from("generated_contexts")
-        .select("*")
-        .eq("id", contextId)
-        .single();
-
-    if (fetchError) {
-        console.error("Error fetching context:", fetchError);
-        return {
-            success: false,
-            error: fetchError.message,
-        }
+    const authorization = await authorizeGeneratedContextMutation(contextId);
+    if (!authorization.ok) {
+        return { success: false, error: authorization.error };
     }
 
-
-    if (contextData.share_id) {
+    if (authorization.context.share_id) {
         return {
             success: true,
-            url: `${process.env.NEXT_PUBLIC_BASE_URL}/shared/${contextData.share_id}`,
+            url: `${process.env.NEXT_PUBLIC_BASE_URL}/shared/${authorization.context.share_id}`,
         }
     }
 
     const shareId = crypto.randomUUID() 
-    const { error: shareError } = await supabase
+    const { error: shareError } = await authorization.supabase
         .from("generated_contexts")
         .update({"share_id": shareId})
-        .eq("id", contextId)
+        .eq("id", authorization.context.id)
+        .eq("workspace_id", authorization.workspace.id)
 
     if (shareError) {
         console.error("Error generating share ID:", shareError);

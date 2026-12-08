@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Workspace } from "@/types/workspace";
 import { WorkspaceActions } from "./workspace-actions";
 import { ArrowUpRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 type Props = { workspace: Workspace };
 
@@ -19,6 +20,7 @@ export function WorkspaceCard({ workspace }: Props) {
               <h2 className="text-lg font-semibold tracking-tight text-white">
                 {workspace.name}
               </h2>
+              {workspace.is_demo && <Badge variant="secondary" className="mt-2">Demo · Read only</Badge>}
               <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-zinc-500">
                 {workspace.description || "No description"}
               </p>
@@ -29,7 +31,7 @@ export function WorkspaceCard({ workspace }: Props) {
             </div>
           </div>
         </Link>
-        <WorkspaceActions workspaceId={workspace.id} />
+        {!workspace.is_demo && <WorkspaceActions workspaceId={workspace.id} />}
       </div>
     </div>
   );

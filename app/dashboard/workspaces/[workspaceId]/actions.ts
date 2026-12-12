@@ -1,12 +1,15 @@
 "use server";   
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { authorizeWorkspaceMutation } from "@/lib/workspace-authorization";
 
 export async function createMemoryBlock(
     workspaceId: string,
     formData: FormData
 ) {
-    const supabase = await createClient();
+    const authorization = await authorizeWorkspaceMutation(workspaceId);
+    if (!authorization.ok) {
+        return { error: authorization.error };
+    }
 
     const title = formData.get("title") as string;
     const content = formData.get("content") as string;
@@ -25,7 +28,7 @@ export async function createMemoryBlock(
         };
     };
 
-    const { error } = await supabase
+    const { error } = await authorization.supabase
       .from("memory_blocks")
       .insert({
         workspace_id: workspaceId,
@@ -50,18 +53,12 @@ export async function createMemoryBlock(
 }
 
 export async function deleteMemory(workspaceId:string, memoryId:string) {
-    const supabase = await createClient();
-    const {
-        data: {user}
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-        return {
-            error: "Unauthorized"
-        }
+    const authorization = await authorizeWorkspaceMutation(workspaceId);
+    if (!authorization.ok) {
+        return { error: authorization.error };
     }
 
-    const { error } = await supabase
+    const { error } = await authorization.supabase
       .from("memory_blocks")
       .delete()
       .eq("id", memoryId)
@@ -81,16 +78,9 @@ export async function deleteMemory(workspaceId:string, memoryId:string) {
 };
 
 export async function updateMemory(workspaceId:string, memoryId: string, formData: FormData) {
-    
-    const supabase = await createClient();
-    const {
-        data: { user } 
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-        return {
-            error: "Unauthorized"
-        }
+    const authorization = await authorizeWorkspaceMutation(workspaceId);
+    if (!authorization.ok) {
+        return { error: authorization.error };
     }
 
     const title = formData.get("title") as string;
@@ -110,7 +100,7 @@ export async function updateMemory(workspaceId:string, memoryId: string, formDat
         };
     };
 
-    const { error } = await supabase
+    const { error } = await authorization.supabase
       .from("memory_blocks")
       .update({
         title: title,

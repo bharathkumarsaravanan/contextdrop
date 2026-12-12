@@ -8,6 +8,7 @@ import { Workspace } from "@/types/workspace";
 import { CreateWorkspaceDialog } from "@/components/workspace/create-workspace-dialog";
 import { OnboardingDialog } from "@/components/workspace/onboarding-dialog";
 import { WorkspaceSearch } from "@/components/workspace/workspace-search";
+import { FounderWelcomeCard } from "@/components/onboarding/founder-welcome-card";
 
 export const metadata = {
   title: "Dashboard",
@@ -29,6 +30,7 @@ export default async function DashboardPage() {
   return (
     <DashboardShell>
       <div className="space-y-8">
+        <FounderWelcomeCard />
         <div className="flex items-start justify-between gap-6">
           <div>
             <p className="text-sm font-medium uppercase tracking-wider text-primary">

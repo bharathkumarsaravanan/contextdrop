@@ -5,6 +5,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { canManageSubscription, isProSubscription, type BillingSubscription } from "@/lib/billing/plans";
 import { getPaddleApiConfig } from "@/lib/billing/paddle-config";
+import { captureServerEvent } from "@/lib/analytics/server";
 
 type PaddleResponse<T> = {
   data?: T;
@@ -101,6 +102,17 @@ export async function createPaddleCheckout() {
     if (!transactionId) {
       return { error: "Paddle did not return a transaction ID." };
     }
+
+    await captureServerEvent({
+      event: "checkout.started",
+      distinctId: user.id,
+      insertId: `checkout_started:${transactionId}`,
+      properties: {
+        plan: "pro",
+        provider: "paddle",
+        transaction_id: transactionId,
+      },
+    });
 
     return { success: true, transactionId };
   } catch (error) {

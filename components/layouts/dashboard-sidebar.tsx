@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Workspace } from "@/types/workspace";
 import { usePathname } from "next/navigation";
 import { Settings, LayoutGrid } from "lucide-react";
+import { TourTriggerButton } from "@/components/tour/tour-trigger-button";
 
 type Props = { workspaces: Workspace[], recentlyUsedWorkspaces: Workspace[] };
 
@@ -48,13 +49,15 @@ export function DashboardSidebar({ workspaces, recentlyUsedWorkspaces }: Props) 
               }
               `}
                 >
-                  {workspace.name}
+                  <span className="block truncate">{workspace.name}</span>
+                  {workspace.is_demo && <span className="mt-1 block text-xs text-zinc-500">Demo · Read only</span>}
                 </Link>
               ))}
             </div>
           </div>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="space-y-1 border-t border-zinc-800 pt-4">
+          <TourTriggerButton />
           <Link
             href="/dashboard/config"
             className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition ${

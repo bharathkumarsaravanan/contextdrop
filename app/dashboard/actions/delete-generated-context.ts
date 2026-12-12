@@ -1,15 +1,19 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { authorizeGeneratedContextMutation } from "@/lib/workspace-authorization";
 
 export async function deleteGeneratedContext(workspaceId:string, contextId:string) {
-    const supabase = await createClient();
+    const authorization = await authorizeGeneratedContextMutation(contextId);
+    if (!authorization.ok) {
+        return { success: false, error: authorization.error };
+    }
 
-    const { error } = await supabase 
+    const { error } = await authorization.supabase
       .from("generated_contexts")
       .delete()
       .eq("id", contextId)
+      .eq("workspace_id", authorization.workspace.id);
 
     if (error) {
         return {
@@ -18,7 +22,7 @@ export async function deleteGeneratedContext(workspaceId:string, contextId:strin
         };
     };
 
-    revalidatePath(`/dashboard/workspaces/${workspaceId}`)
+    revalidatePath(`/dashboard/workspaces/${authorization.workspace.id}`)
     return {
         success: true
     }

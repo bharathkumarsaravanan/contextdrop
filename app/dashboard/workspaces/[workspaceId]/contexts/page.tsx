@@ -5,6 +5,9 @@ import { WorkspaceNav } from "@/components/workspace/workspace-nav";
 import { ContextEmptyState } from "@/components/context/context-empty-state";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { notFound } from "next/navigation";
+import { DemoWorkspaceBanner } from "@/components/onboarding/demo-workspace-banner";
 
 type Props = { params: Promise<{ workspaceId: string }> };
 
@@ -14,6 +17,9 @@ export const metadata = {
 
 export default async function ContextsPage({ params }: Props) {
   const { workspaceId } = await params;
+  const supabase = await createClient();
+  const { data: workspace } = await supabase.from("workspaces").select("id, is_demo").eq("id", workspaceId).maybeSingle();
+  if (!workspace) notFound();
   const generatedContexts = await getGeneratedContexts(workspaceId);
 
   return (
@@ -34,22 +40,24 @@ export default async function ContextsPage({ params }: Props) {
             </p>
           </div>
 
-          <Button asChild>
+          {!workspace.is_demo && <Button asChild>
             <Link href={`/dashboard/workspaces/${workspaceId}/contexts/new`}>
               <Plus className="mr-2 h-4 w-4" />
               Create Context
             </Link>
-          </Button>
+          </Button>}
         </div>
 
         <WorkspaceNav workspaceId={workspaceId} />
       </div>
 
+      {workspace.is_demo && <DemoWorkspaceBanner />}
+
       <div className="space-y-4">
         {generatedContexts.length === 0 ? (
-          <ContextEmptyState workspaceId={workspaceId} />
+          <ContextEmptyState workspaceId={workspaceId} readOnly={workspace.is_demo === true} />
         ) : (
-          <GeneratedContextList contexts={generatedContexts} />
+          <GeneratedContextList contexts={generatedContexts} readOnly={workspace.is_demo === true} />
         )}
       </div>
     </div>

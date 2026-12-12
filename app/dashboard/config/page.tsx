@@ -15,6 +15,7 @@ import { getUserPreferences } from "@/lib/user-preferences";
 import { McpSettings } from "./mcp-settings";
 import { PlanSettings } from "./plan-settings";
 import { PLAN_LIMITS, isProSubscription, type BillingSubscription } from "@/lib/billing/plans";
+import { getPersonalWorkspaceUsage } from "@/lib/billing/personal-usage";
 import { getMcpGrants } from "./actions";
 import { getPaddleEnvironment } from "@/lib/billing/paddle-config";
 
@@ -23,7 +24,17 @@ export const metadata = {
   title: "AI Settings",
 };
 
-export default async function ConfigPage() {
+type Props = {
+  searchParams?: Promise<{ tab?: string }>;
+};
+
+export default async function ConfigPage({ searchParams }: Props) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const requestedTab = resolvedSearchParams?.tab;
+  const initialTab =
+    requestedTab === "mcp" || requestedTab === "subscription"
+      ? requestedTab
+      : "ai";
 
   const supabase = await createClient();
   const {
@@ -79,15 +90,25 @@ export default async function ConfigPage() {
       0,
     );
 
-    const { count: workspaces } = await supabase
+    const { data: workspaceRows } = await supabase
       .from("workspaces")
-      .select("id", { count: "exact", head: true });
-    workspaceCount = workspaces ?? 0;
+      .select("id, is_demo")
+      .eq("user_id", user.id)
+      .or("is_demo.is.null,is_demo.eq.false");
 
-    const { count: memories } = await supabase
-      .from("memory_blocks")
-      .select("id", { count: "exact", head: true });
-    memoryBlockCount = memories ?? 0;
+    const personalUsage = await getPersonalWorkspaceUsage(
+      workspaceRows,
+      async (workspaceIds) => {
+        const { count: memories } = await supabase
+          .from("memory_blocks")
+          .select("id", { count: "exact", head: true })
+          .in("workspace_id", workspaceIds);
+
+        return memories ?? 0;
+      },
+    );
+    workspaceCount = personalUsage.workspaceCount;
+    memoryBlockCount = personalUsage.memoryBlockCount;
 
     const grantsResult = await getMcpGrants();
     aiClientCount = "grants" in grantsResult ? grantsResult.grants?.length ?? 0 : 0;
@@ -108,7 +129,7 @@ export default async function ConfigPage() {
           </p>
         </div>
 
-        <Tabs defaultValue="ai" className="flex w-full flex-col gap-2">
+        <Tabs key={initialTab} defaultValue={initialTab} className="flex w-full flex-col gap-2">
           <TabsList className="h-10 w-fit bg-muted/50 p-1">
             <TabsTrigger value="ai" className="px-4">
               AI Configuration

@@ -14,8 +14,10 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "../ui/button";
+import { useProductTour } from "@/components/tour/product-tour-provider";
 
 export function OnboardingDialog() {
+  const { state: tourState, isHydrated } = useProductTour();
   const [showOnboarding, setShowOnboarding] = useState(() => {
     if (typeof window === "undefined") {
       return false;
@@ -24,7 +26,7 @@ export function OnboardingDialog() {
     return localStorage.getItem("contextdrop-onboarding") !== "true";
   });
 
-  if (!showOnboarding) return null;
+  if (!showOnboarding || (isHydrated && tourState.status !== "idle")) return null;
 
   function onDismiss() {
     localStorage.setItem("contextdrop-onboarding", "true");

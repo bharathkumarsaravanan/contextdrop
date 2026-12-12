@@ -1,12 +1,16 @@
 "use server";
-import { createClient } from "@/lib/supabase/server";
+import { authorizeWorkspaceMutation } from "@/lib/workspace-authorization";
 
 export async function saveGeneratedContext(
     workspaceId: string,
     content: string,
 ) {
-    const supabase = await createClient();
-    const {error} = await supabase
+    const authorization = await authorizeWorkspaceMutation(workspaceId);
+    if (!authorization.ok) {
+        return { success: false, error: authorization.error };
+    }
+
+    const {error} = await authorization.supabase
       .from("generated_contexts")
       .insert({
         workspace_id: workspaceId,

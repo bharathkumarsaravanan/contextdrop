@@ -61,7 +61,7 @@ export function McpClientConnection() {
             </p>
           </div>
 
-          <Button variant="outline" size="sm" asChild>
+          <Button data-tour="mcp-setup-guide" variant="outline" size="sm" asChild>
             <Link href="/docs/mcp">
               Setup Guide
               <ExternalLink className="ml-2 h-3.5 w-3.5" />

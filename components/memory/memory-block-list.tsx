@@ -18,6 +18,7 @@ type Props = {
   searchQuery?: string;
   hasMore: boolean;
   totalMemories: number;
+  readOnly?: boolean;
 
   selectable?: boolean;
   onSelectionChange?: (ids: Set<string>, memories: MemoryBlock[]) => void;
@@ -29,6 +30,7 @@ export function MemoryBlockList({
   searchQuery = "",
   hasMore,
   totalMemories,
+  readOnly = false,
   selectable,
   onSelectionChange,
 }: Props) {
@@ -152,7 +154,7 @@ export function MemoryBlockList({
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="relative w-full md:max-w-sm">
+        <div data-tour="memory-search" className="relative w-full md:max-w-sm">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <Input
             value={search}
@@ -167,7 +169,7 @@ export function MemoryBlockList({
             {totalMemories} {totalMemories === 1 ? "memory" : "memories"}
           </div>
 
-          {selectable && (
+          {selectable && !readOnly && (
             <div className="flex items-center gap-2">
               {selectedIds.size > 0 && (
                 <span className="text-sm text-zinc-500">
@@ -222,6 +224,7 @@ export function MemoryBlockList({
               selected={selectedIds.has(block.id)}
               onSelect={handleSelect}
               selectable={selectable}
+              readOnly={readOnly}
             />
           ))}
         </div>

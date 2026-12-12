@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { isProSubscription } from "@/lib/billing/plans";
+import { captureServerEvent } from "@/lib/analytics/server";
 
 export async function approveAuth(authorizationId: string) {
     const supabase = await createClient();
@@ -54,6 +55,18 @@ export async function approveAuth(authorizationId: string) {
     if (error) {
         throw new Error("Unable to approve authorization request.");
     }
+
+    await captureServerEvent({
+        event: "mcp.connected",
+        distinctId: user.id,
+        insertId: `mcp_connected:${user.id}:${authorizationId}`,
+        properties: {
+            client_id: authorization.client.id,
+            client_name: authorization.client.name,
+            is_first_mcp_connection: grants.length === 0,
+            already_connected: alreadyConnected,
+        },
+    });
 
     return data;
 }

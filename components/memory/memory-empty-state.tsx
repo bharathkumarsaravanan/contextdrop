@@ -2,9 +2,10 @@ import { CreateMemoryBlockDialog } from "./create-memory-block-dialog";
 
 type Props = {
   workspaceId: string;
+  readOnly?: boolean;
 };
 
-export function MemoryEmptyState({ workspaceId }: Props) {
+export function MemoryEmptyState({ workspaceId, readOnly = false }: Props) {
   return (
     <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 px-6 text-center">
       <div className="max-w-lg">
@@ -44,9 +45,11 @@ export function MemoryEmptyState({ workspaceId }: Props) {
           </div>
         </div>
 
-        <div className="mt-8">
+        {!readOnly && <div className="mt-8">
           <CreateMemoryBlockDialog workspaceId={workspaceId} />
-        </div>
+        </div>}
+
+        {readOnly && <p className="mt-6 text-sm text-zinc-500">This demo workspace is read-only. Switch to a personal workspace to add memories.</p>}
 
         <p className="my-4 text-xs text-zinc-600">
           Add your project knowledge once, then connect your AI through MCP.

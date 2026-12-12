@@ -5,6 +5,7 @@ import {
   FileText,
   Link2,
   Check,
+  Play,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +15,7 @@ import { LoginBtn } from "@/components/auth/login-btn";
 import Link from "next/link";
 import { Header } from "@/components/marketing/header";
 import { Footer } from "@/components/marketing/footer";
+import { PricingViewTracker } from "@/components/analytics/pricing-view-tracker";
 
 // NOTE: if your root layout.tsx also defines a description / OG tags that
 // mention ChatGPT or Gemini, update those too so everything says Cursor & Claude.
@@ -54,7 +56,10 @@ export default function Home() {
               <Button size="lg">Start Free</Button>
             </LoginBtn>
             <Button size="lg" variant="outline" asChild>
-              <Link href="/demo">View Demo</Link>
+              <Link href="/demo">
+                <Play className="mr-2 h-4 w-4" />
+                Watch Product Demo
+              </Link>
             </Button>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
@@ -553,6 +558,7 @@ export default function Home() {
 
       {/* ───────────── PRICING ───────────── */}
       <section id="pricing" className="container mx-auto px-6 py-24">
+        <PricingViewTracker location="landing_plans" targetId="pricing" />
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 text-sm font-medium uppercase tracking-wider text-primary">

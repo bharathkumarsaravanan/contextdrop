@@ -3,10 +3,12 @@ import { ContextActions } from "./context-actions";
 
 type Props = {
     context: GeneratedContext;
+    readOnly?: boolean;
 };
 
 export function GeneratedContextCard({
     context,
+    readOnly = false,
 }: Props) {
 
     return (
@@ -19,7 +21,7 @@ export function GeneratedContextCard({
                     {new Date(context.created_at ).toLocaleString()}
                 </p>
             </div>
-            <ContextActions context={context} />
+            <ContextActions context={context} readOnly={readOnly} />
         </div>
     ) 
 }

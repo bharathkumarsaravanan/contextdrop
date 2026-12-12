@@ -25,6 +25,7 @@ export function WorkspaceNav({ workspaceId }: Props) {
       </Link>
 
       <Link
+        data-tour="workspace-contexts-tab"
         href={contextsPath}
         className={`border-b-2 pb-3 text-sm font-medium transition-colors ${
           pathname === contextsPath

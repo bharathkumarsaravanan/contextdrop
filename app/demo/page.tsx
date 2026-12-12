@@ -67,7 +67,7 @@ export default function DemoPage() {
 
           <CardContent className="h-[500px] flex items-center justify-center rounded-lg border border-dashed mx-10">
             <YoutubeEmbed 
-              videoId="VxI7KUBffI0"
+              videoId="tPF6DPQZkek"
               title="ContextDrop Demo"
             />
           </CardContent>

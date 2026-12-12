@@ -3,7 +3,7 @@ import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-export function ContextEmptyState({workspaceId}: {workspaceId: string}) {
+export function ContextEmptyState({workspaceId, readOnly = false}: {workspaceId: string; readOnly?: boolean}) {
   return (
     <Card className="h-full border-zinc-800 bg-zinc-900/40">
       <CardContent className="flex h-full min-h-[300px] flex-col items-center justify-center px-6 text-center">
@@ -16,11 +16,12 @@ export function ContextEmptyState({workspaceId}: {workspaceId: string}) {
           reuse across your AI workflow.
         </p>
 
-        <Button asChild className="mt-6">
+        {!readOnly && <Button asChild className="mt-6">
           <Link href={`/dashboard/workspaces/${workspaceId}/contexts/new`}>
             Create Context
           </Link>
-        </Button>
+        </Button>}
+        {readOnly && <p className="mt-6 text-sm text-zinc-500">This demo workspace is read-only. Switch to a personal workspace to create contexts.</p>}
 
         <p className="mt-4 text-xs text-zinc-600">
           Your saved contexts will appear here.

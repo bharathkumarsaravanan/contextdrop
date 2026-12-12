@@ -1,5 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { resolvePaddlePaidEvent } from "@/lib/analytics/funnel";
+import { captureServerEvent } from "@/lib/analytics/server";
 
 type PaddleSubscriptionEvent = {
   event_id: string;
@@ -75,7 +77,7 @@ export async function POST(request: Request) {
   const admin = createAdminClient();
   const { data: linkedSubscription } = await admin
     .from("billing_subscriptions")
-    .select("user_id, paddle_customer_id, price_id")
+    .select("user_id, paddle_customer_id, price_id, status")
     .eq("paddle_subscription_id", subscriptionId)
     .maybeSingle();
 
@@ -125,6 +127,25 @@ export async function POST(request: Request) {
 
   if (error) {
     return Response.json({ error: "Unable to store subscription event" }, { status: 500 });
+  }
+
+  const paidEvent = resolvePaddlePaidEvent({
+    eventType: event.event_type,
+    status,
+    previousStatus: linkedSubscription?.status ?? null,
+    subscriptionId,
+    priceId: storedPriceId,
+    proPriceId,
+  });
+
+  if (paidEvent.shouldCapture) {
+    await captureServerEvent({
+      event: paidEvent.event,
+      distinctId: userId,
+      insertId: paidEvent.insertId,
+      timestamp: occurredAt.toISOString(),
+      properties: paidEvent.properties,
+    });
   }
 
   return Response.json({ received: true });

@@ -32,7 +32,7 @@ export function Footer() {
               How It Works
             </a>
             <a
-              href="https://glama.ai/mcp/connectors"
+              href="https://glama.ai/mcp/connectors/com.usecontextdrop.mcp/context-drop"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-foreground"

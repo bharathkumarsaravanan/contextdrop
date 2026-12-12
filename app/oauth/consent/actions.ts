@@ -36,12 +36,14 @@ export async function approveAuth(authorizationId: string) {
         throw new Error("Unable to check your plan.");
     }
 
-    const limit = isProSubscription(subscription) ? 5 : 2;
+    const isFounder =
+      user.id === "6cbae704-06e1-4fea-8838-3f98d8f00999";
+    const limit = isFounder ? Infinity : isProSubscription(subscription) ? 5 : 2;
     const alreadyConnected = grants.some(
         (grant) => grant.client.id === authorization.client.id,
     );
 
-    if (!alreadyConnected && grants.length >= limit) {
+    if (!isFounder && !alreadyConnected && grants.length >= limit) {
         throw new Error(
             `Your plan allows up to ${limit} connected AI clients. Disconnect one or upgrade to ContextDrop Pro.`,
         );

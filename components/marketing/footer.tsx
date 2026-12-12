@@ -31,6 +31,14 @@ export function Footer() {
             >
               How It Works
             </a>
+            <a
+              href="https://glama.ai/mcp/connectors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-muted-foreground hover:text-foreground"
+            >
+              Glama
+            </a>
 
             <Link
               href="/privacy"

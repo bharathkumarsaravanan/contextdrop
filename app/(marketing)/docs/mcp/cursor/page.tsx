@@ -55,10 +55,14 @@ export default function CursorMcpPage() {
 
         {/* Video */}
         <section className="mt-10">
-          <div className="flex aspect-video items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/40">
-            <p className="text-sm text-zinc-600">
-              Cursor setup video coming soon
-            </p>
+          <div className="aspect-video w-full overflow-hidden rounded-lg border bg-black">
+            <iframe
+              className="h-full w-full"
+              src="https://www.youtube-nocookie.com/embed/XjAhmfZpVFI"
+              title="One-Click MCP Setup: Install ContextDrop in Cursor"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           </div>
         </section>
 

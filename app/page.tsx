@@ -53,7 +53,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <LoginBtn>
-              <Button size="lg">Start Free</Button>
+              <Button variant="outline" size="lg">Start Free</Button>
             </LoginBtn>
             <Button size="lg" variant="outline" asChild>
               <Link href="/demo">
@@ -63,7 +63,7 @@ export default function Home() {
             </Button>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Free plan available · Works with Cursor & Claude through MCP
+            Free plan available · One-click setup for Cursor, Claude & MCP clients
           </p>
 
           <p className="mb-4 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground mt-16">
@@ -495,8 +495,9 @@ export default function Home() {
                   </h3>
 
                   <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
-                    Connect Cursor or Claude through MCP. Your AI can then
-                    access the project memory you have already built.
+                    One-click install for Cursor, or connect any MCP client with
+                    a single remote URL. Your AI can then access the project
+                    memory you have already built.
                   </p>
                 </div>
 

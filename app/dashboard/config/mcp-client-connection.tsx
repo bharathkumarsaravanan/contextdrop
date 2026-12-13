@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+const CURSOR_DEEPLINK_URL = "cursor://anysphere.cursor-deeplink/mcp/install?name=contextdrop&config=eyJ1cmwiOiJodHRwczovL21jcC51c2Vjb250ZXh0ZHJvcC5jb20vbWNwIn0=";
 
 export function McpClientConnection() {
   return (
@@ -50,6 +51,23 @@ export function McpClientConnection() {
               content={MCP_SERVER_URL}
             />
           </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
+          <div>
+            <p className="text-sm font-medium">Connect to Cursor</p>
+
+            <p className="mt-1 text-sm text-muted-foreground">
+              Install ContextDrop directly into Cursor with one click.
+            </p>
+          </div>
+
+          <Button variant="outline" size="sm" asChild>
+            <a href={CURSOR_DEEPLINK_URL}>
+              Add to Cursor
+              <ExternalLink className="ml-2 h-3.5 w-3.5" />
+            </a>
+          </Button>
         </div>
 
         <div className="flex items-center justify-between gap-4 rounded-lg border border-dashed p-4">

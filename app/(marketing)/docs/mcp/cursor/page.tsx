@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CursorAutoInstall } from "./cursor-auto-install";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+const CURSOR_DEEPLINK_URL = "cursor://anysphere.cursor-deeplink/mcp/install?name=contextdrop&config=eyJ1cmwiOiJodHRwczovL21jcC51c2Vjb250ZXh0ZHJvcC5jb20vbWNwIn0=";
 
 export default function CursorMcpPage() {
   return (
@@ -30,6 +33,24 @@ export default function CursorMcpPage() {
             Connect Cursor to ContextDrop and give it access to your persistent
             project memory through MCP.
           </p>
+        </div>
+
+        <CursorAutoInstall href={CURSOR_DEEPLINK_URL} />
+
+        <div className="mt-10 flex items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/30 p-5">
+          <div>
+            <p className="text-sm font-medium">One-Click Install</p>
+            <p className="mt-1 text-sm text-zinc-500">
+              Open Cursor and pre-fill the ContextDrop MCP configuration automatically.
+            </p>
+          </div>
+
+          <Button variant="outline" size="sm" asChild>
+            <a href={CURSOR_DEEPLINK_URL}>
+              Add to Cursor
+              <ExternalLink className="ml-2 h-3.5 w-3.5" />
+            </a>
+          </Button>
         </div>
 
         {/* Video */}

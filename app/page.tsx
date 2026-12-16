@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   Sparkles,
   Database,
@@ -16,16 +17,19 @@ import { Footer } from '@/components/marketing/footer';
 import { McpEndpointCopy } from '@/components/marketing/mcp-endpoint-copy';
 import { PricingViewTracker } from '@/components/analytics/pricing-view-tracker';
 
-// NOTE: if your root layout.tsx also defines a description / OG tags that
-// mention ChatGPT or Gemini, update those too so everything says Cursor & Claude.
-export const metadata = {
-  title: 'ContextDrop — Persistent AI memory for Cursor & Claude',
+export const metadata: Metadata = {
+  title: 'ContextDrop — Shared workspace memory over remote Streamable HTTP MCP',
   description:
-    'Stop re-explaining your project to your AI. Save your architecture, decisions, and conventions once, and let Cursor and Claude remember them through MCP.',
+    'Stop .cursorrules and CLAUDE.md drift across sessions and tools. Connect Cursor, Claude, and other MCP clients to shared workspace memory at https://mcp.usecontextdrop.com/mcp.',
   openGraph: {
-    title: 'ContextDrop — Persistent AI memory for Cursor & Claude',
+    title: 'ContextDrop — Shared workspace memory over remote Streamable HTTP MCP',
     description:
-      'Stop re-explaining your project to your AI. Save it once, and Cursor and Claude remember it in every session.'
+      'Stop .cursorrules and CLAUDE.md drift across Cursor, Claude, and other MCP clients using one persistent remote Streamable HTTP MCP server at https://mcp.usecontextdrop.com/mcp.'
+  },
+  twitter: {
+    title: 'ContextDrop — Shared workspace memory over remote Streamable HTTP MCP',
+    description:
+      'Stop .cursorrules and CLAUDE.md drift across Cursor, Claude, and other MCP clients using https://mcp.usecontextdrop.com/mcp.'
   }
 };
 
@@ -89,6 +93,12 @@ export default function Home() {
               href='/demo'
               className='text-sm text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 hover:underline'>
               View Demo
+            </Link>
+
+            <Link
+              href='/docs/mcp'
+              className='text-sm text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 hover:underline'>
+              Client Setup
             </Link>
           </div>
 

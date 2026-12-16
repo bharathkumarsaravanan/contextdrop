@@ -1,10 +1,36 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, ExternalLink, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CopyContextButton } from "@/components/shared/copy-button";
+import { McpEndpointCopy } from "@/components/marketing/mcp-endpoint-copy";
 import { CursorAutoInstall } from "./cursor-auto-install";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
 const CURSOR_DEEPLINK_URL = "cursor://anysphere.cursor-deeplink/mcp/install?name=contextdrop&config=eyJ1cmwiOiJodHRwczovL21jcC51c2Vjb250ZXh0ZHJvcC5jb20vbWNwIn0=";
+const CURSOR_MCP_JSON = `{
+  "mcpServers": {
+    "contextdrop": {
+      "url": "${MCP_SERVER_URL}"
+    }
+  }
+}`;
+
+export const metadata: Metadata = {
+  title: "Cursor MCP Setup",
+  description:
+    "Install ContextDrop in Cursor with one click or .cursor/mcp.json to share workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) and prevent .cursorrules and CLAUDE.md drift.",
+  openGraph: {
+    title: "Cursor MCP Setup | ContextDrop",
+    description:
+      "Connect Cursor to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across sessions and tools.",
+  },
+  twitter: {
+    title: "Cursor MCP Setup | ContextDrop",
+    description:
+      "Connect Cursor to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift.",
+  },
+};
 
 export default function CursorMcpPage() {
   return (
@@ -109,21 +135,20 @@ export default function CursorMcpPage() {
             file.
           </p>
 
+          <div className="mt-4">
+            <McpEndpointCopy url={MCP_SERVER_URL} />
+          </div>
+
           <div className="mt-5 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-            <div className="border-b border-zinc-800 px-4 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-3">
               <p className="text-xs font-medium text-zinc-500">
                 .cursor/mcp.json
               </p>
+              <CopyContextButton title="JSON" content={CURSOR_MCP_JSON} />
             </div>
 
             <pre className="overflow-x-auto p-5 text-sm leading-6 text-zinc-300">
-              <code>{`{
-  "mcpServers": {
-    "contextdrop": {
-      "url": "${MCP_SERVER_URL}"
-    }
-  }
-}`}</code>
+              <code>{CURSOR_MCP_JSON}</code>
             </pre>
           </div>
         </section>

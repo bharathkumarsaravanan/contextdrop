@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { DashboardShell } from "@/components/layouts/dashboard-shell";
 import {
   Card,
@@ -20,8 +21,20 @@ import { getMcpGrants } from "./actions";
 import { getPaddleEnvironment } from "@/lib/billing/paddle-config";
 
 
-export const metadata = {
-  title: "AI Settings",
+export const metadata: Metadata = {
+  title: "Workspace & MCP Settings",
+  description:
+    "Manage shared workspace memory, remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) connections, and authorized clients to prevent .cursorrules and CLAUDE.md drift across sessions and tools.",
+  openGraph: {
+    title: "Workspace & MCP Settings | ContextDrop",
+    description:
+      "Configure shared workspace memory and remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) across Cursor, Claude, and other MCP clients.",
+  },
+  twitter: {
+    title: "Workspace & MCP Settings | ContextDrop",
+    description:
+      "Configure shared workspace memory and remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) across Cursor, Claude, and other MCP clients.",
+  },
 };
 
 type Props = {

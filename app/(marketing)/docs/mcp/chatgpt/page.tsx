@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+
+export const metadata: Metadata = {
+  title: "ChatGPT MCP Setup",
+  description:
+    "Connect ChatGPT to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across tools.",
+  openGraph: {
+    title: "ChatGPT MCP Setup | ContextDrop",
+    description:
+      "Connect ChatGPT to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  },
+};
 
 const CHATGPT_INSTRUCTIONS = `Use ContextDrop as the persistent memory layer for project-specific work.
 

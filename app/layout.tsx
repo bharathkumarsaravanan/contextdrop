@@ -36,7 +36,8 @@ export default async function RootLayout({
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || 'https://usecontextdrop.com';
 const title = "ContextDrop";
-const description = "Stop rewriting project context for AI. Save reusable project knowledge, generate structured context, and work seamlessly across ChatGPT, Claude, Gemini, and Cursor.";
+const description =
+  "Shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across Cursor, Claude, and other MCP clients.";
 const socialImage = "/og-image.png";
 
 export const metadata: Metadata = {
@@ -52,18 +53,17 @@ export const metadata: Metadata = {
 
   keywords: [
     'ContextDrop',
-    'AI Context',
-    'Context Management',
-    'Prompt Engineering',
-    'Developer Productivity',
-    'ChatGPT',
-    'Claude',
-    'Gemini',
+    'MCP',
+    'Streamable HTTP MCP',
+    'Model Context Protocol',
     'Cursor',
-    'AI Workspace',
-    'Project Memory',
-    'Reusable Prompts',
-    'AI Developer Tools'
+    'Claude',
+    '.cursorrules',
+    'CLAUDE.md',
+    'Shared Workspace Memory',
+    'AI Developer Tools',
+    'ChatGPT',
+    'Gemini'
   ],
 
   authors: [

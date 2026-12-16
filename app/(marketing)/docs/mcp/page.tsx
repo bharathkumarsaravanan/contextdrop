@@ -1,9 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, Info, ShieldCheck } from "lucide-react";
 
 import { CopyContextButton } from "@/components/shared/copy-button";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+
+export const metadata: Metadata = {
+  title: "MCP Client Setup",
+  description:
+    "Connect Cursor, Claude, ChatGPT, Gemini, or any Streamable HTTP MCP client to shared workspace memory at https://mcp.usecontextdrop.com/mcp to prevent .cursorrules and CLAUDE.md drift.",
+  openGraph: {
+    title: "MCP Client Setup | ContextDrop",
+    description:
+      "Connect Cursor, Claude, and other MCP clients to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  },
+  twitter: {
+    title: "MCP Client Setup | ContextDrop",
+    description:
+      "Connect Cursor, Claude, and other MCP clients to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  },
+};
 
 export default function McpDocsPage() {
   return (

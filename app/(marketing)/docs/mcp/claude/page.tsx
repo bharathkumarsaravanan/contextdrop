@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
+import { McpEndpointCopy } from "@/components/marketing/mcp-endpoint-copy";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+
+export const metadata: Metadata = {
+  title: "Claude MCP Setup",
+  description:
+    "Connect Claude to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across sessions and tools.",
+  openGraph: {
+    title: "Claude MCP Setup | ContextDrop",
+    description:
+      "Connect Claude to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift.",
+  },
+  twitter: {
+    title: "Claude MCP Setup | ContextDrop",
+    description:
+      "Connect Claude to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  },
+};
 
 export default function ClaudeMcpPage() {
   return (
@@ -133,9 +151,9 @@ export default function ClaudeMcpPage() {
                   MCP Server URL
                 </p>
 
-                <code className="mt-2 block break-all rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-zinc-300">
-                  {MCP_SERVER_URL}
-                </code>
+                <div className="mt-2">
+                  <McpEndpointCopy url={MCP_SERVER_URL} />
+                </div>
               </div>
             </div>
           </div>

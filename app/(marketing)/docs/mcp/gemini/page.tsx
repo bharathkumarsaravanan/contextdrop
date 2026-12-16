@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Check, ShieldCheck } from "lucide-react";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
+
+export const metadata: Metadata = {
+  title: "Gemini MCP Setup",
+  description:
+    "Connect Gemini to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across tools.",
+  openGraph: {
+    title: "Gemini MCP Setup | ContextDrop",
+    description:
+      "Connect Gemini to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  },
+};
 
 const GEMINI_INSTRUCTIONS = `Use ContextDrop as the persistent memory layer for project-specific work.
 

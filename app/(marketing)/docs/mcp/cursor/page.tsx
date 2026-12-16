@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CopyContextButton } from "@/components/shared/copy-button";
 import { McpEndpointCopy } from "@/components/marketing/mcp-endpoint-copy";
 import { CursorAutoInstall } from "./cursor-auto-install";
+import { CursorVideoEmbed } from "./cursor-video-embed";
 
 const MCP_SERVER_URL = "https://mcp.usecontextdrop.com/mcp";
 const CURSOR_DEEPLINK_URL = "cursor://anysphere.cursor-deeplink/mcp/install?name=contextdrop&config=eyJ1cmwiOiJodHRwczovL21jcC51c2Vjb250ZXh0ZHJvcC5jb20vbWNwIn0=";
@@ -81,15 +82,10 @@ export default function CursorMcpPage() {
 
         {/* Video */}
         <section className="mt-10">
-          <div className="aspect-video w-full overflow-hidden rounded-lg border bg-black">
-            <iframe
-              className="h-full w-full"
-              src="https://www.youtube-nocookie.com/embed/XjAhmfZpVFI"
-              title="One-Click MCP Setup: Install ContextDrop in Cursor"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+          <CursorVideoEmbed
+            videoId="XjAhmfZpVFI"
+            title="One-Click MCP Setup: Install ContextDrop in Cursor"
+          />
         </section>
 
         {/* Before you start */}

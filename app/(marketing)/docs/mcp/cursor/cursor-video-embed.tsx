@@ -21,16 +21,15 @@ export function CursorVideoEmbed({ videoId, title }: CursorVideoEmbedProps) {
   const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
 
   useEffect(() => {
-    if (typeof navigator !== "undefined" && !navigator.onLine) {
-      setStatus("fallback");
-      return;
-    }
-
     if (status !== "loading") return;
+
+    const isOffline =
+      typeof navigator !== "undefined" && navigator.onLine === false;
+    const delayMs = isOffline ? 0 : 2500;
 
     const timer = window.setTimeout(() => {
       setStatus((prev) => (prev === "loading" ? "fallback" : prev));
-    }, 2500);
+    }, delayMs);
 
     return () => window.clearTimeout(timer);
   }, [status]);

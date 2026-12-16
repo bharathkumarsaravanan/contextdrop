@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 /**
  * Detects ?install=1 on /docs/mcp/cursor without firing an unprompted
@@ -9,17 +11,13 @@ import { useEffect, useState } from "react";
  * handles the cursor:// deeplink cleanly on user click.
  */
 export function CursorAutoInstall({ href }: { href: string }) {
-  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!href.startsWith("cursor://")) return;
-
-    const searchParams = new URLSearchParams(window.location.search);
-    if (searchParams.get("install") === "1") {
-      setShowInstallPrompt(true);
-    }
-  }, [href]);
+  const showInstallPrompt = useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      href.startsWith("cursor://") &&
+      new URLSearchParams(window.location.search).get("install") === "1",
+    () => false
+  );
 
   if (!showInstallPrompt) return null;
 

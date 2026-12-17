@@ -33,8 +33,11 @@ export default async function RootLayout({
   );
 }
 
+const configuredBaseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 const baseUrl =
-  process.env.NEXT_PUBLIC_BASE_URL || 'https://usecontextdrop.com';
+  configuredBaseUrl && configuredBaseUrl.startsWith('https://')
+    ? configuredBaseUrl.replace(/\/+$/, '')
+    : 'https://usecontextdrop.com';
 const title = "ContextDrop";
 const description =
   "Shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across Cursor, Claude, and other MCP clients.";

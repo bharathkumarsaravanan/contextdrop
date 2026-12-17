@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Rocket, Sparkles } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Interactive Demo",
+  description:
+    "Explore a read-only ContextDrop workspace and see how shared workspace memory works over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp).",
+  alternates: {
+    canonical: "https://usecontextdrop.com/demo",
+  },
+};
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

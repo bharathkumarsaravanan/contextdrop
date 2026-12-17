@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "MCP Client Setup",
   description:
     "Connect Cursor, Claude, ChatGPT, Gemini, or any Streamable HTTP MCP client to shared workspace memory at https://mcp.usecontextdrop.com/mcp to prevent .cursorrules and CLAUDE.md drift.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/docs/mcp",
+  },
   openGraph: {
     title: "MCP Client Setup | ContextDrop",
     description:

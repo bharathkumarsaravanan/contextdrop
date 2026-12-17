@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: "Cursor MCP Setup",
   description:
     "Install ContextDrop in Cursor with one click or .cursor/mcp.json to share workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) and prevent .cursorrules and CLAUDE.md drift.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/docs/mcp/cursor",
+  },
   openGraph: {
     title: "Cursor MCP Setup | ContextDrop",
     description:

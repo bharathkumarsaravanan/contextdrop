@@ -6,6 +6,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Refund Policy",
   description: "Learn how refunds and subscription cancellations work for ContextDrop purchases.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/refund-policy",
+  },
 };
 
 export default function RefundPolicyPage() {

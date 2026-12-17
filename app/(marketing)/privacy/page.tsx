@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Learn how ContextDrop collects, stores, and protects your information.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/privacy",
+  },
 };
 
 export default function PrivacyPage() {

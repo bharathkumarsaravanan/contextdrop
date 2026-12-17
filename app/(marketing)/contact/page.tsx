@@ -8,6 +8,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Learn how to reach support, and get help from the team.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/contact",
+  },
 };
 
 export default function ContactPage() {

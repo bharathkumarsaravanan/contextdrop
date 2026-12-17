@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: 'ContextDrop — Shared workspace memory over remote Streamable HTTP MCP',
   description:
     'Stop .cursorrules and CLAUDE.md drift across sessions and tools. Connect Cursor, Claude, and other MCP clients to shared workspace memory at https://mcp.usecontextdrop.com/mcp.',
+  alternates: {
+    canonical: 'https://usecontextdrop.com'
+  },
   openGraph: {
     title: 'ContextDrop — Shared workspace memory over remote Streamable HTTP MCP',
     description:

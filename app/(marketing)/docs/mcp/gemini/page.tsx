@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Gemini MCP Setup",
   description:
     "Connect Gemini to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across tools.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/docs/mcp/gemini",
+  },
   openGraph: {
     title: "Gemini MCP Setup | ContextDrop",
     description:

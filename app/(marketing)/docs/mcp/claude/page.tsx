@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Claude MCP Setup",
   description:
     "Connect Claude to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across sessions and tools.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/docs/mcp/claude",
+  },
   openGraph: {
     title: "Claude MCP Setup | ContextDrop",
     description:

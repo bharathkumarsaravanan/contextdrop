@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "ChatGPT MCP Setup",
   description:
     "Connect ChatGPT to shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across tools.",
+  alternates: {
+    canonical: "https://usecontextdrop.com/docs/mcp/chatgpt",
+  },
   openGraph: {
     title: "ChatGPT MCP Setup | ContextDrop",
     description:

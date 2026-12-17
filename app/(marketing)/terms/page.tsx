@@ -6,6 +6,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms",
   description: "Learn ContextDrop's terms and conditions",
+  alternates: {
+    canonical: "https://usecontextdrop.com/terms",
+  },
 };
 
 export default function TermsPage() {

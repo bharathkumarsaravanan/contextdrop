@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "wrangler deploy",
+    "cf:deploy": "wrangler deploy --keep-vars",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

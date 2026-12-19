@@ -3,8 +3,17 @@
 import { createClient } from "@/lib/supabase/server";
 import { isProSubscription } from "@/lib/billing/plans";
 import { captureServerEvent } from "@/lib/analytics/server";
+import {
+    isValidAuthorizationId,
+    matchesRegisteredRedirectUri,
+    validateAndBuildConsentRedirect,
+} from "@/lib/oauth/flow";
 
 export async function approveAuth(authorizationId: string) {
+    if (!isValidAuthorizationId(authorizationId)) {
+        throw new Error("Invalid authorization request.");
+    }
+
     const supabase = await createClient();
     const {
         data: { user },
@@ -19,6 +28,10 @@ export async function approveAuth(authorizationId: string) {
 
     if (authorizationError || !authorization || !("authorization_id" in authorization)) {
         throw new Error("This authorization request is invalid or has expired.");
+    }
+
+    if (authorization.user?.id !== user.id) {
+        throw new Error("This authorization request belongs to a different account.");
     }
 
     const { data: grants, error: grantsError } = await supabase.auth.oauth.listGrants();
@@ -56,6 +69,15 @@ export async function approveAuth(authorizationId: string) {
         throw new Error("Unable to approve authorization request.");
     }
 
+    if (
+        !data?.redirect_url ||
+        !matchesRegisteredRedirectUri(data.redirect_url, authorization.redirect_uri, {
+            decision: "approve",
+        })
+    ) {
+        throw new Error("Invalid OAuth redirect URI.");
+    }
+
     await captureServerEvent({
         event: "mcp.connected",
         distinctId: user.id,
@@ -73,12 +95,27 @@ export async function approveAuth(authorizationId: string) {
 
 export async function denyAuth(authorizationId: string) {
     const supabase = await createClient();
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
 
-    const { data, error } =  await supabase.auth.oauth.denyAuthorization(authorizationId);
-
-    if (error) {
-        throw new Error("Unable to deny authorizarion request.");
+    if (!user) {
+        throw new Error("Sign in to respond to this authorization request.");
     }
 
-    return data;
+    const result = await validateAndBuildConsentRedirect({
+        decision: "deny",
+        authorizationId,
+        currentUserId: user.id,
+        getAuthorizationDetails: (id) =>
+            supabase.auth.oauth.getAuthorizationDetails(id),
+        performDecision: (id) =>
+            supabase.auth.oauth.denyAuthorization(id),
+    });
+
+    if (!result.ok) {
+        throw new Error(result.error);
+    }
+
+    return { redirect_url: result.redirect_url };
 }

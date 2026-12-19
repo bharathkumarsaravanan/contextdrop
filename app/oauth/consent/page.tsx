@@ -4,15 +4,26 @@ import { ConsentActions } from "./consent-actions";
 import { BookOpen, Search, ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
+import {
+  buildConsentPath,
+  buildLoginUrl,
+  firstSearchParam,
+  isSafeOAuthRedirectUrl,
+  isValidAuthorizationId,
+} from "@/lib/oauth/flow";
 
 type ConsentPageProps = {
   searchParams: Promise<{
-    authorization_id?: string;
+    authorization_id?: string | string[];
   }>;
 };
 
 export default async function ConsentPage({ searchParams }: ConsentPageProps) {
-  const { authorization_id: authorizationId } = await searchParams;
+  const params = await searchParams;
+  const rawAuthorizationId = firstSearchParam(params.authorization_id);
+  const authorizationId = isValidAuthorizationId(rawAuthorizationId)
+    ? rawAuthorizationId
+    : null;
 
   if (!authorizationId) {
     return (
@@ -22,7 +33,7 @@ export default async function ConsentPage({ searchParams }: ConsentPageProps) {
             Invalid authorization request
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            This OAuth request is missing the required authorization ID.
+            This OAuth request is missing a valid authorization ID.
           </p>
         </div>
       </main>
@@ -36,11 +47,7 @@ export default async function ConsentPage({ searchParams }: ConsentPageProps) {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect(
-      `/login?redirect=/oauth/consent?authorization_id=${encodeURIComponent(
-        authorizationId,
-      )}`,
-    );
+    redirect(buildLoginUrl({ redirectTo: buildConsentPath(authorizationId) }));
   }
 
   const { data: authorizationDetails, error } =
@@ -66,7 +73,43 @@ export default async function ConsentPage({ searchParams }: ConsentPageProps) {
   }
 
   if (!("authorization_id" in authorizationDetails)) {
+    if (!isSafeOAuthRedirectUrl(authorizationDetails.redirect_url)) {
+      return (
+        <main className="flex min-h-screen items-center justify-center bg-background px-6">
+          <div className="w-full max-w-md rounded-xl border bg-card p-8 shadow-sm">
+            <div className="mb-6 flex size-12 items-center justify-center rounded-xl border bg-muted">
+              <span className="text-lg font-semibold">!</span>
+            </div>
+
+            <h1 className="text-xl font-semibold">Authorization Error</h1>
+
+            <p className="mt-2 text-sm text-muted-foreground">
+              This authorization request returned an invalid redirect URL.
+            </p>
+          </div>
+        </main>
+      );
+    }
+
     redirect(authorizationDetails.redirect_url);
+  }
+
+  if (authorizationDetails.user?.id !== user.id) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-background px-6">
+        <div className="w-full max-w-md rounded-xl border bg-card p-8 shadow-sm">
+          <div className="mb-6 flex size-12 items-center justify-center rounded-xl border bg-muted">
+            <span className="text-lg font-semibold">!</span>
+          </div>
+
+          <h1 className="text-xl font-semibold">Authorization Error</h1>
+
+          <p className="mt-2 text-sm text-muted-foreground">
+            This authorization request belongs to a different account.
+          </p>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -75,7 +118,7 @@ export default async function ConsentPage({ searchParams }: ConsentPageProps) {
         {/* Brand */}
         <div className="mb-8 text-center">
           <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Image src="../../icon.svg" alt="ContextDrop" width={30} priority />
+            <Image src="/icon.svg" alt="ContextDrop" width={30} height={30} priority />
           </div>
 
           <p className="text-sm font-medium text-muted-foreground">

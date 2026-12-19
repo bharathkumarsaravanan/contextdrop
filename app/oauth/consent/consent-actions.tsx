@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { approveAuth, denyAuth } from "./actions";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { isSafeOAuthRedirectUrl } from "@/lib/oauth/flow";
 
 type ConsentActionsProps = {
     authorizationId: string;
@@ -18,6 +19,9 @@ export function ConsentActions({
         startTransition(async () => {
             try {
                 const result = await approveAuth(authorizationId);
+                if (!isSafeOAuthRedirectUrl(result?.redirect_url)) {
+                    throw new Error("Invalid OAuth redirect URI.");
+                }
                 window.location.assign(result.redirect_url);
             } catch (error) {
                 toast.error(error instanceof Error ? error.message : "Unable to connect this AI client.");
@@ -27,9 +31,16 @@ export function ConsentActions({
 
     function handleDeny() {
         startTransition(async () => {
-            const result = await denyAuth(authorizationId);
-            window.location.assign(result.redirect_url);
-        })
+            try {
+                const result = await denyAuth(authorizationId);
+                if (!isSafeOAuthRedirectUrl(result?.redirect_url)) {
+                    throw new Error("Invalid OAuth redirect URI.");
+                }
+                window.location.assign(result.redirect_url);
+            } catch (error) {
+                toast.error(error instanceof Error ? error.message : "Unable to deny authorization request.");
+            }
+        });
     }
 
     return (

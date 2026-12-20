@@ -27,7 +27,7 @@ export async function getMoreMemoryBlocks(
 
   if (normalizedSearch) {
     query = query.or(
-      `title.ilike.%${normalizedSearch}%,content.ilike.%${normalizedSearch}%,category.ilike.%${normalizedSearch}%`,
+      `title.ilike.%${normalizedSearch}%,content.ilike.%${normalizedSearch}%,category.ilike.%${normalizedSearch}%,memory_type.ilike.%${normalizedSearch}%`,
     );
   }
 

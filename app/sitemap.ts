@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1
@@ -53,6 +53,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7
+    },
+    {
+      url: `${baseUrl}/docs/mcp/grok-build`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    },
+    {
+      url: `${baseUrl}/docs/oauth-401-retry-loop`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.6
     },
     { url: `${baseUrl}/privacy`, priority: 0.5 },
     { url: `${baseUrl}/terms`, priority: 0.5 },

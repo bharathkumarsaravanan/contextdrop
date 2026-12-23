@@ -6,6 +6,7 @@ import { getUserPreferences } from "@/lib/user-preferences";
 import { DashboardSidebar } from "@/components/layouts/dashboard-sidebar";
 import { ProductTourProvider } from "@/components/tour/product-tour-provider";
 import { TourTriggerButton } from "@/components/tour/tour-trigger-button";
+import { LogoutButton } from "@/components/auth/logout-button";
 
 type Props = { children: ReactNode };
 
@@ -32,9 +33,6 @@ export default async function DashboardLayout({ children }: Props) {
 
           <div className="min-w-0 flex-1">
             <header className="flex items-center justify-between border-b border-zinc-800/80 px-6 py-3 lg:hidden">
-              <Link href="/dashboard" className="text-base font-bold">
-                ContextDrop
-              </Link>
               <div className="flex items-center gap-2">
                 <TourTriggerButton
                   compact
@@ -48,6 +46,7 @@ export default async function DashboardLayout({ children }: Props) {
                   Settings
                 </Link>
               </div>
+              <LogoutButton />
             </header>
             <div className="mx-auto max-w-6xl p-6">{children}</div>
           </div>

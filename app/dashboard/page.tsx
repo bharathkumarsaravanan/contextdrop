@@ -1,6 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { LogoutButton } from "@/components/auth/logout-button";
 import { DashboardShell } from "@/components/layouts/dashboard-shell";
 import { EmptyState } from "@/components/workspace/empty-state";
 import { getWorkspaces } from "@/lib/workspaces";
@@ -51,10 +50,6 @@ export default async function DashboardPage() {
                 <CreateWorkspaceDialog />
               </div>
             )}
-          </div>
-
-          <div className="flex items-center">
-            <LogoutButton />
           </div>
         </div>
         {workspaces.length === 0 ? (

@@ -40,7 +40,7 @@ const baseUrl =
     : 'https://usecontextdrop.com';
 const title = "ContextDrop";
 const description =
-  "Shared workspace memory over remote Streamable HTTP MCP (https://mcp.usecontextdrop.com/mcp) to prevent .cursorrules and CLAUDE.md drift across Cursor, Claude, and other MCP clients.";
+  "Remote Streamable HTTP MCP shared project memory layer (https://mcp.usecontextdrop.com/mcp) for Cursor, Claude, ChatGPT, and Grok Build.";
 const socialImage = "/og-image.png";
 
 export const metadata: Metadata = {
@@ -61,11 +61,12 @@ export const metadata: Metadata = {
     'Model Context Protocol',
     'Cursor',
     'Claude',
+    'ChatGPT',
+    'Grok Build',
     '.cursorrules',
     'CLAUDE.md',
     'Shared Workspace Memory',
     'AI Developer Tools',
-    'ChatGPT',
     'Gemini'
   ],
 
